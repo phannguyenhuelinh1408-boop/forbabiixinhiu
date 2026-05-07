@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Đánh Giá Hành Vi Nóc Nhà</title>
+    <style>
+        :root { --pink: #ff85a2; --dark-pink: #ef476f; --light: #fff0f3; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--light); color: #333; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .container { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
+        h1 { color: var(--dark-pink); font-size: 1.5rem; }
+        .status-box { background: var(--light); padding: 15px; border-radius: 15px; margin: 20px 0; border: 2px dashed var(--pink); }
+        .slider-container { margin: 20px 0; }
+        input[type=range] { width: 100%; accent-color: var(--dark-pink); }
+        button { background: var(--dark-pink); color: white; border: none; padding: 12px 25px; border-radius: 50px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px; transition: 0.3s; }
+        button:active { transform: scale(0.95); }
+        .reason-box { display: none; margin-top: 20px; padding: 15px; background: #ffeaa7; border-radius: 10px; font-style: italic; }
+        #guilt-meter { font-weight: bold; color: var(--dark-pink); font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHYybmZ2N2R2N2R2N2R2N2R2N2R2N2R2N2R2N2R2N2R2JmY3Q9cw/cLS1zl2KqjaOdx4m5u/giphy.gif" width="100">
+        <h1>BÁO CÁO HÀNH VI 🙄</h1>
+        
+        <div class="status-box">
+            <p>Hôm nay em thấy mình "ngu" bao nhiêu %?</p>
+            <div class="slider-container">
+                <input type="range" id="nguSlider" min="0" max="100" value="0" oninput="updateMeter(this.value)">
+                <p><span id="guilt-meter">0</span>% (Vô tội)</p>
+            </div>
+        </div>
+
+        <button onclick="analyze()">PHÂN TÍCH LỖI SAI</button>
+        <button style="background: #00b894;" onclick="apologize()">NỘP ĐƠN XIN LỖI</button>
+
+        <div id="reasonBox" class="reason-box"></div>
+    </div>
+
+    <script>
+        const reasons = [
+            "Do em thích thế, anh ý kiến gì? (Lỗi hệ thống)",
+            "Do nãy anh trả lời chậm 2 giây.",
+            "Do anh không đoán được em đang nghĩ gì.",
+            "Do em đói, mà đói là tại anh không hỏi em ăn gì.",
+            "Thực ra em không sai, anh sai vì để em thấy em sai."
+        ];
+
+        function updateMeter(val) {
+            const meter = document.getElementById('guilt-meter');
+            meter.innerText = val;
+            if(val > 80) meter.innerText = val + " (Sắp bị đuổi khỏi nhà)";
+        }
+
+        function analyze() {
+            const box = document.getElementById('reasonBox');
+            const randomReason = reasons[Math.floor(Math.random() * reasons.length)];
+            box.style.display = 'block';
+            box.innerHTML = "<strong>Kết quả soi lỗi:</strong> <br>" + randomReason;
+        }
+
+        function apologize() {
+            alert("Đơn xin lỗi đã được gửi! Hình phạt: Phải hun anh 10 cái mới được tha thứ. 😘");
+        }
+    </script>
+</body>
+</html>
